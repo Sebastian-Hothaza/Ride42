@@ -43,6 +43,16 @@ const updateUser =
 	</div>
 </body>`
 
+const updateUser_credits =
+	`<body>
+	<div class="default-style">
+		Hello {name}, <br />
+		<br />
+		We have added credits to your account. You can view your updated credit balance in your <a href="https://Ride42.ca/dashboard?tab=profile">rider dashboard</a>.<br />
+		<br />
+	</div>
+</body>`
+
 const passwordChange =
 	`<body>
 	<div class="default-style">
@@ -345,6 +355,7 @@ const registrationsOpen =
 module.exports = {
 	welcomeUser,
 	updateUser,
+	updateUser_credits,
 	passwordChange,
 	passwordResetLink,
 	registerTrackday_credit,

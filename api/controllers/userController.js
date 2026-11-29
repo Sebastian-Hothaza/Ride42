@@ -824,6 +824,8 @@ exports.user_put = [
             await User.findByIdAndUpdate(req.params.userID, user, {});
             if (oldUser.waiver && !user.waiver) {
                 sendEmail(user.contact.email, "Your waiver has been rejected", mailTemplates.waiverReject, { name: user.firstName.charAt(0).toUpperCase() + user.firstName.slice(1) })
+            } else if (oldUser.credits < user.credits) {
+                sendEmail(user.contact.email, "Credits have been added to your account", mailTemplates.updateUser_credits, { name: user.firstName.charAt(0).toUpperCase() + user.firstName.slice(1) })
             } else {
                 sendEmail(user.contact.email, "Your account details have been updated", mailTemplates.updateUser, { name: user.firstName.charAt(0).toUpperCase() + user.firstName.slice(1) })
             }
