@@ -150,22 +150,8 @@ const ManageUsers = ({ APIServer, fetchAPIData, allUsers }) => {
                         </div>
 
                         <div className={styles.inputPairing}>
-                            <label htmlFor="address">Address:</label>
-                            <input className='capitalizeEach' type="text" id="address" name="address" disabled={lockedUserInfo} value={user.contact.address} onChange={(e) => setUser({ ...user, contact: { ...user.contact, address: e.target.value } })} required minLength={2} maxLength={50}></input>
-                        </div>
-
-                        <div className={styles.inputPairing}>
                             <label htmlFor="city">City:</label>
                             <input className='capitalizeEach' type="text" id="city" name="city" disabled={lockedUserInfo} value={user.contact.city} onChange={(e) => setUser({ ...user, contact: { ...user.contact, city: e.target.value } })} required minLength={2} maxLength={50}></input>
-                        </div>
-
-                        <div className={styles.inputPairing}>
-                            <label htmlFor="province">Province:</label>
-                            <select name="province" id="province" disabled={lockedUserInfo} value={user.contact.province} onChange={(e) => setUser({ ...user, contact: { ...user.contact, province: e.target.value } })} required>
-                                <option key="ontario" value="ontario">Ontario</option>
-                                <option key="quebec" value="quebec">Quebec</option>
-                                <option key="other" value="other">Other</option>
-                            </select>
                         </div>
 
                         <div className={styles.inputPairing}>

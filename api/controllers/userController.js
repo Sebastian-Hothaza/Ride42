@@ -697,9 +697,7 @@ exports.user_post = [
 
     body("email", "Email must be in format of samplename@sampledomain.com").trim().isEmail().escape(),
     body("phone", "Phone must contain 10 digits").trim().isNumeric().bail().isLength({ min: 10, max: 10 }).escape(),
-    body("address", "Address must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
     body("city", "City must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
-    body("province", "Province must be either ontario, quebec or other").trim().isIn(['ontario', 'quebec', 'other']).escape(),
 
     body("EmergencyName_firstName", "Emergency Contact First Name must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
     body("EmergencyName_lastName", "Emergency Contact Last Name must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
@@ -725,9 +723,7 @@ exports.user_post = [
             contact: {
                 email: req.body.email.toLowerCase(),
                 phone: req.body.phone.toLowerCase(),
-                address: req.body.address.toLowerCase(),
                 city: req.body.city.toLowerCase(),
-                province: req.body.province.toLowerCase()
             },
             emergencyContact: {
                 firstName: req.body.EmergencyName_firstName.toLowerCase(),
@@ -760,9 +756,7 @@ exports.user_post = [
 exports.user_put = [
     body("email", "Email must be in format of samplename@sampledomain.com").trim().isEmail().escape(),
     body("phone", "Phone must contain 10 digits").trim().isNumeric().bail().isLength({ min: 10, max: 10 }).escape(),
-    body("address", "Address must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
     body("city", "City must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
-    body("province", "Province must be either ontario, quebec or other").trim().isIn(['ontario', 'quebec', 'other']).escape(),
 
     body("EmergencyName_firstName", "Emergency Contact First Name must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
     body("EmergencyName_lastName", "Emergency Contact Last Name must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
@@ -802,9 +796,7 @@ exports.user_put = [
                 contact: {
                     email: req.body.email.toLowerCase(),
                     phone: req.body.phone.toLowerCase(),
-                    address: req.body.address.toLowerCase(),
                     city: req.body.city.toLowerCase(),
-                    province: req.body.province.toLowerCase()
                 },
                 emergencyContact: {
                     firstName: req.body.EmergencyName_firstName.toLowerCase(),
@@ -869,9 +861,7 @@ exports.admin = [
 
     body("email", "Email must be in format of samplename@sampledomain.com").trim().isEmail().escape(),
     body("phone", "Phone must contain 10 digits").trim().isLength({ min: 10, max: 10 }).escape(),
-    body("address", "Address must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
     body("city", "City must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
-    body("province", "Province must be either ontario, quebec or other").trim().isIn(['ontario', 'quebec', 'other']).escape(),
 
     body("EmergencyName_firstName", "Emergency Contact First Name must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
     body("EmergencyName_lastName", "Emergency Contact Last Name must contain 2-50 characters").trim().isLength({ min: 2, max: 50 }).escape(),
@@ -896,9 +886,7 @@ exports.admin = [
             contact: {
                 email: req.body.email.toLowerCase(),
                 phone: req.body.phone.toLowerCase(),
-                address: req.body.address.toLowerCase(),
                 city: req.body.city.toLowerCase(),
-                province: req.body.province.toLowerCase()
             },
             emergencyContact: {
                 firstName: req.body.EmergencyName_firstName.toLowerCase(),

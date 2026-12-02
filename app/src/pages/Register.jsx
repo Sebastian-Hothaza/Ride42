@@ -56,20 +56,8 @@ const Register = () => {
 					<input type="tel" id="phone" name="phone" required onInput={checkPhoneFormat}></input>
 				</div>
 				<div className={styles.inputPairing}>
-					<label htmlFor="address">Street Address:</label>
-					<input type="text" id="address" name="address" required minLength={2} maxLength={50}></input>
-				</div>
-				<div className={styles.inputPairing}>
 					<label htmlFor="city">City:</label>
 					<input type="text" id="city" name="city" required minLength={2} maxLength={50}></input>
-				</div>
-				<div className={styles.inputPairing}>
-					<label htmlFor="province">Province:</label>
-					<select name="province" id="province" form={styles.registerForm} required>
-						<option key="ontario" value="ontario">Ontario</option>
-						<option key="quebec" value="quebec">Quebec</option>
-						<option key="other" value="other">Other</option>
-					</select>
 				</div>
 			</div>
 			<div className={styles.inputSection}>

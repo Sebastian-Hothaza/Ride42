@@ -66,9 +66,7 @@ const Profile = ({ APIServer, userInfo, fetchAPIData }) => {
 				body: JSON.stringify({
 					email: userInfo.contact.email,
 					phone: userInfo.contact.phone,
-					address: userInfo.contact.address,
 					city: userInfo.contact.city,
-					province: userInfo.contact.province,
 					EmergencyName_firstName: userInfo.emergencyContact.firstName,
 					EmergencyName_lastName: userInfo.emergencyContact.lastName,
 					EmergencyPhone: userInfo.emergencyContact.phone,
@@ -176,22 +174,8 @@ const Profile = ({ APIServer, userInfo, fetchAPIData }) => {
 						</div>
 
 						<div className={styles.inputPairing}>
-							<label htmlFor="address">Address:</label>
-							<input className='capitalizeEach' type="text" id="address" name="address" disabled={lockedUserInfo} defaultValue={userInfo.contact.address} required minLength={2} maxLength={50}></input>
-						</div>
-
-						<div className={styles.inputPairing}>
 							<label htmlFor="city">City:</label>
 							<input className='capitalizeEach' type="text" id="city" name="city" disabled={lockedUserInfo} defaultValue={userInfo.contact.city} required minLength={2} maxLength={50}></input>
-						</div>
-
-						<div className={styles.inputPairing}>
-							<label htmlFor="province">Province:</label>
-							<select name="province" id="province" disabled={lockedUserInfo} defaultValue={userInfo.contact.province} required>
-								<option key="ontario" value="ontario">Ontario</option>
-								<option key="quebec" value="quebec">Quebec</option>
-								<option key="other" value="other">Other</option>
-							</select>
 						</div>
 
 						<div className={styles.inputPairing}>

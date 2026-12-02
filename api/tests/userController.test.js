@@ -55,9 +55,7 @@ const user1 = {
 	lastName: "Adams",
 	email: "user1@gmail.com",
 	phone: "2261451298",
-	address: "123 Apple Ave.",
 	city: "toronto",
-	province: "ontario",
 	EmergencyName_firstName: "Silvia",
 	EmergencyName_lastName: "Adams",
 	EmergencyPhone: "5195724356",
@@ -71,9 +69,7 @@ const user2 = {
 	lastName: "Smith",
 	email: "user2@gmail.com",
 	phone: "5194618362",
-	address: "24 Apple Cres.",
 	city: "ajax",
-	province: "ontario",
 	EmergencyName_firstName: "Jeff",
 	EmergencyName_lastName: "Martin",
 	EmergencyPhone: "5195712834",
@@ -87,9 +83,7 @@ const userAdmin = {
 	lastName: "Hothaza",
 	email: "sebastianhothaza@gmail.com",
 	phone: "2269881414",
-	address: "55 Coventtry Dr",
 	city: "Kitchener",
-	province: "ontario",
 	EmergencyName_firstName: "Ligia",
 	EmergencyName_lastName: "Hothaza",
 	EmergencyPhone: "2269883609",
@@ -102,9 +96,7 @@ const userAdmin = {
 const user1_update = {
 	email: "user1X@gmail.com",
 	phone: "2261451299",
-	address: "123 AppleX AveX.",
 	city: "torontoX",
-	province: "ontario",
 
 	EmergencyName_firstName: "SilviaX",
 	EmergencyName_lastName: "AdamsX",
@@ -119,9 +111,7 @@ const user1_malformed = {
 	lastName: "Adams",
 	email: "user1gmail.com", //missing '@'
 	phone: "2261451298",
-	address: "123 Apple Ave.",
 	city: "toronto",
-	province: "ontario",
 	EmergencyName_firstName: "Silvia",
 	EmergencyName_lastName: "Adams",
 	EmergencyPhone: "5195724356",
@@ -135,9 +125,9 @@ const user1_missingFields = {
 	lastName: "Adams",
 
 	phone: "2261451298",
-	address: "123 Apple Ave.",
 
-	province: "ontario",
+
+
 	EmergencyName_firstName: "Silvia",
 	EmergencyName_lastName: "Adams",
 	EmergencyPhone: "5195724356",
@@ -173,9 +163,7 @@ async function seedUser(userInfo) {
 		contact: {
 			email: userInfo.email.toLowerCase(),
 			phone: userInfo.phone.toLowerCase(),
-			address: userInfo.address.toLowerCase(),
 			city: userInfo.city.toLowerCase(),
-			province: userInfo.province.toLowerCase(),
 		},
 		emergencyContact: {
 			firstName: userInfo.EmergencyName_firstName.toLowerCase(),
@@ -427,9 +415,7 @@ describe('Testing user update', () => {
 			lastName: "AdamsX",
 			email: "user1X@gmail.com",
 			phone: "2261451299",
-			address: "123 AppleX AveX.",
 			city: "torontoX",
-			province: "ontario",
 
 			EmergencyName_firstName: "SilviaX",
 			EmergencyName_lastName: "AdamsX",
@@ -459,9 +445,7 @@ describe('Testing user update', () => {
 			lastName: "AdamsX",
 			email: "user1X@gmail.com",
 			phone: "2261451299",
-			address: "123 AppleX AveX.",
 			city: "torontoX",
-			province: "ontario",
 
 			EmergencyName_firstName: "SilviaX",
 			EmergencyName_lastName: "AdamsX",
@@ -492,9 +476,9 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1_unauthorizedFields.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1_unauthorizedFields.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1_unauthorizedFields.address.toLowerCase());
+	
 		expect((updatedUser.body.contact.city)).toEqual(user1_unauthorizedFields.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1_unauthorizedFields.province.toLowerCase());
+
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1_unauthorizedFields.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1_unauthorizedFields.EmergencyName_lastName.toLowerCase());
@@ -562,9 +546,9 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1.address.toLowerCase());
+
 		expect((updatedUser.body.contact.city)).toEqual(user1.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1.province.toLowerCase());
+
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1.EmergencyName_lastName.toLowerCase());
@@ -627,9 +611,9 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1_update.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1_update.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1_update.address.toLowerCase());
+	
 		expect((updatedUser.body.contact.city)).toEqual(user1_update.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1_update.province.toLowerCase());
+
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1_update.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1_update.EmergencyName_lastName.toLowerCase());
@@ -651,9 +635,9 @@ describe('Testing user update', () => {
 		const user1_update_noChangeGroup = {
 			email: "user1X@gmail.com",
 			phone: "2261451299",
-			address: "123 AppleX AveX.",
+
 			city: "torontoX",
-			province: "ontario",
+
 
 			EmergencyName_firstName: "SilviaX",
 			EmergencyName_lastName: "AdamsX",
@@ -707,9 +691,8 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1_update_noChangeGroup.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1_update_noChangeGroup.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1_update_noChangeGroup.address.toLowerCase());
 		expect((updatedUser.body.contact.city)).toEqual(user1_update_noChangeGroup.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1_update_noChangeGroup.province.toLowerCase());
+
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1_update_noChangeGroup.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1_update_noChangeGroup.EmergencyName_lastName.toLowerCase());
@@ -757,9 +740,8 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1_update.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1_update.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1_update.address.toLowerCase());
 		expect((updatedUser.body.contact.city)).toEqual(user1_update.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1_update.province.toLowerCase());
+
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1_update.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1_update.EmergencyName_lastName.toLowerCase());
@@ -778,9 +760,7 @@ describe('Testing user update', () => {
 		const user1_update_duplicateEmail = {
 			email: user2.email,
 			phone: "2261451299",
-			address: "123 AppleX AveX.",
 			city: "torontoX",
-			province: "ontario",
 
 			EmergencyName_firstName: "SilviaX",
 			EmergencyName_lastName: "AdamsX",
@@ -803,9 +783,7 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1.address.toLowerCase());
 		expect((updatedUser.body.contact.city)).toEqual(user1.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1.province.toLowerCase());
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1.EmergencyName_lastName.toLowerCase());
@@ -834,9 +812,7 @@ describe('Testing user update', () => {
 
 		expect((updatedUser.body.contact.email)).toEqual(user1_update.email.toLowerCase());
 		expect((updatedUser.body.contact.phone)).toEqual(user1_update.phone.toLowerCase());
-		expect((updatedUser.body.contact.address)).toEqual(user1_update.address.toLowerCase());
 		expect((updatedUser.body.contact.city)).toEqual(user1_update.city.toLowerCase());
-		expect((updatedUser.body.contact.province)).toEqual(user1_update.province.toLowerCase());
 
 		expect((updatedUser.body.emergencyContact.firstName)).toEqual(user1_update.EmergencyName_firstName.toLowerCase());
 		expect((updatedUser.body.emergencyContact.lastName)).toEqual(user1_update.EmergencyName_lastName.toLowerCase());
@@ -2261,7 +2237,6 @@ describe('Delete QR code', () => {
 		expect((fetchedUser.body.garage[0]).QRID).toEqual(null);
 
 	});
-
 	test("Delete QR", async () => {
 		const admin = await seedUser(userAdmin);
 		const loginRes = await loginUser(userAdmin, 200)
