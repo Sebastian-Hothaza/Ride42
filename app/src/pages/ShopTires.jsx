@@ -318,7 +318,7 @@ const ShopTires = ({ APIServer }) => {
 			<li><b>SC3:</b> Endurance compound; maximum longevity. </li>
 		</ul>
 		<br></br>
-		<em>NOTE: These tires are <b>ONLY</b> available to non-SOAR racers. Racers, please purchase your tires from Kennedy Motorsports.</em>
+		<em>NOTE: These tires are <b>ONLY</b> available to non-SOAR racers. Racers, please purchase your tires from ASAP Motorsports.</em>
 	</div>
 
 	const HTML_Order = <div className={styles.rulesCard}>
